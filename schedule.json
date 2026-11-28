@@ -37,5 +37,25 @@
  {
   "at": "2026-12-04 14:00",
   "label": "Fri afternoon"
+ },
+ {
+  "at": "2026-12-05 19:00",
+  "label": "evening (default until analytics)"
+ },
+ {
+  "at": "2026-12-06 19:00",
+  "label": "evening (default until analytics)"
+ },
+ {
+  "at": "2026-12-07 19:00",
+  "label": "evening (default until analytics)"
+ },
+ {
+  "at": "2026-12-08 19:00",
+  "label": "evening (default until analytics)"
+ },
+ {
+  "at": "2026-12-09 19:00",
+  "label": "evening (default until analytics)"
  }
 ]
