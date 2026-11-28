@@ -6,3 +6,4 @@
 2026-11-28 13:13 IG POSTED 003_needs-wants -> 18021096665964541
 2026-11-28 13:14 FB POSTED 003_needs-wants -> 1099897046412894
 2026-11-28 13:19 TEST post deleted from FB via API; IG must be deleted manually. needs-wants re-queued for 2026-11-29 11:00
+2026-11-28 22:00 insights saved for 2 posts, followers=0
