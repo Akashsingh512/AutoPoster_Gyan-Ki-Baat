@@ -3,3 +3,5 @@
 2026-11-28 12:19 ERROR post-next: upload failed 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 2026-11-28 12:23 POSTED 002_why-sleep -> media 17915965431488398
 2026-11-28 12:54 FB POSTED 002_why-sleep -> video 1527231132574608
+2026-11-28 13:13 IG POSTED 003_needs-wants -> 18021096665964541
+2026-11-28 13:14 FB POSTED 003_needs-wants -> 1099897046412894
