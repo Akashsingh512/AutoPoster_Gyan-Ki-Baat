@@ -1,0 +1,5 @@
+2026-11-26 00:22 insights saved for 1 posts, followers=0
+2026-11-28 12:18 slot 2026-11-27 08:00 marked missed (task did not run: battery setting). Fixed settings.
+2026-11-28 12:19 ERROR post-next: upload failed 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+2026-11-28 12:23 POSTED 002_why-sleep -> media 17915965431488398
+2026-11-28 12:54 FB POSTED 002_why-sleep -> video 1527231132574608

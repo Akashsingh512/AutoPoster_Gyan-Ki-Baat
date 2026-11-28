@@ -1,0 +1,36 @@
+[
+ {
+  "at": "2026-11-27 08:00",
+  "label": "Fri morning",
+  "done": "missed-pc-off"
+ },
+ {
+  "at": "2026-11-28 13:00",
+  "label": "Sat lunch",
+  "done": "manual-post 2026-11-28 12:19"
+ },
+ {
+  "at": "2026-11-29 18:00",
+  "label": "Sun evening"
+ },
+ {
+  "at": "2026-11-30 21:00",
+  "label": "Mon night"
+ },
+ {
+  "at": "2026-12-01 11:00",
+  "label": "Tue late morning"
+ },
+ {
+  "at": "2026-12-02 16:00",
+  "label": "Wed after-school"
+ },
+ {
+  "at": "2026-12-03 19:30",
+  "label": "Thu prime time"
+ },
+ {
+  "at": "2026-12-04 14:00",
+  "label": "Fri afternoon"
+ }
+]
