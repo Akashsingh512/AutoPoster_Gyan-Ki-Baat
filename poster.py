@@ -63,7 +63,10 @@ def upload(uri, video, token, tries=3):
 def ig_post(folder):
     video = os.path.join(folder, "video.mp4")
     caption = open(os.path.join(folder, "caption.txt"), encoding="utf-8").read().strip()
-    c = api("POST", f"{UID}/media", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true")
+    extra = {"thumb_offset": "1500"}  # fallback: frame at 1.5s (frame 0 is a dark fade-in)
+    cover = os.path.join(folder, "cover.jpg")
+    if os.path.exists(cover) and public_url(cover): extra = {"cover_url": public_url(cover)}
+    c = api("POST", f"{UID}/media", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
     upload(c["uri"], video, TOKEN)
     for _ in range(60):
         st = api("GET", c["id"], fields="status_code,status")
@@ -81,6 +84,13 @@ def fb_post(folder):
     upload(st["upload_url"], os.path.join(folder, "video.mp4"), ptok)
     fin = api("POST", f"{pid}/video_reels", ptok, upload_phase="finish", video_id=st["video_id"], video_state="PUBLISHED", description=caption)
     if not fin.get("success"): raise RuntimeError(f"FB finish: {fin}")
+    cover = os.path.join(folder, "cover.jpg")
+    if os.path.exists(cover):
+        try:
+            r = requests.post(f"{API}/{st['video_id']}/thumbnails", data={"is_preferred": "true", "access_token": ptok},
+                              files={"source": ("cover.jpg", open(cover, "rb"), "image/jpeg")}, timeout=120).json()
+            if "error" in r: log(f"FB cover ERROR: {r['error'].get('message')}")
+        except Exception as e: log(f"FB cover ERROR: {e}")
     return st["video_id"]
 
 def post_next():
@@ -140,7 +150,8 @@ if __name__ == "__main__":
         elif cmd == "insights": insights()
         elif cmd == "uptest":  # upload only, never publishes
             for name in items()[:2]:
-                c = api("POST", f"{UID}/media", media_type="REELS", upload_type="resumable", caption="test")
+                cv = public_url(os.path.join(QUEUE, name, "cover.jpg")); print(name, "cover", cv)
+                c = api("POST", f"{UID}/media", media_type="REELS", upload_type="resumable", caption="test", **({"cover_url": cv} if cv else {}))
                 try:
                     upload(c["uri"], os.path.join(QUEUE, name, "video.mp4"), TOKEN, tries=1); print(name, "UPLOAD OK")
                     for _ in range(30):
