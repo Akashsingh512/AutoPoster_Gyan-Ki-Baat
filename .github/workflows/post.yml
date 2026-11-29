@@ -3,7 +3,11 @@ name: Auto-post reels
 on:
   schedule:
     - cron: "7,37 * * * *"   # every 30 min (UTC); poster.py decides using IST schedule.json
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: "poster command (run / check / uptest)"
+        default: "run"
 
 permissions:
   contents: write
@@ -33,7 +37,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-        run: python poster.py run
+        run: python poster.py ${{ inputs.cmd || 'run' }}
       - name: Save state
         if: always()
         run: |

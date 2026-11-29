@@ -35,10 +35,15 @@ def items():
     os.makedirs(QUEUE, exist_ok=True)
     return sorted(d for d in os.listdir(QUEUE) if os.path.isfile(os.path.join(QUEUE, d, "video.mp4")))
 
-def upload(uri, video, token):
-    with open(video, "rb") as f:
-        r = requests.post(uri, data=f, headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(os.path.getsize(video))}, timeout=600)
-    if r.status_code != 200: raise RuntimeError(f"upload failed {r.status_code}: {r.text[:300]}")
+def upload(uri, video, token, tries=3):
+    body = open(video, "rb").read()  # send as bytes (fixed Content-Length, no streaming)
+    for i in range(tries):
+        r = requests.post(uri, data=body, headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(body)),
+                                                   "Content-Type": "application/octet-stream"}, timeout=600)
+        if r.status_code == 200: return
+        print(f"upload try {i+1} failed {r.status_code}: {r.text[:300]} | sent {len(body)} bytes, requests {requests.__version__}")
+        time.sleep(20)
+    raise RuntimeError(f"upload failed {r.status_code}: {r.text[:300]}")
 
 def ig_post(folder):
     video = os.path.join(folder, "video.mp4")
@@ -118,5 +123,10 @@ if __name__ == "__main__":
         if cmd == "check": print(api("GET", UID, fields="username,followers_count,media_count"))
         elif cmd == "run": run()
         elif cmd == "insights": insights()
+        elif cmd == "uptest":  # upload only, never publishes
+            for name in items()[:2]:
+                c = api("POST", f"{UID}/media", media_type="REELS", upload_type="resumable", caption="test")
+                try: upload(c["uri"], os.path.join(QUEUE, name, "video.mp4"), TOKEN, tries=1); print(name, "UPLOAD OK")
+                except Exception as e: print(name, "FAIL", e)
     except Exception as e:
         log(f"ERROR {cmd}: {e}"); sys.exit(1)
