@@ -12,3 +12,4 @@
 2026-11-29 12:01 ERROR run: upload failed 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 2026-11-29 12:17 IG POSTED 003_needs-wants -> 18202295095389906
 2026-11-29 12:17 FB POSTED 003_needs-wants -> 1399947528882117
+2026-11-29 22:00 insights saved for 3 posts, followers=1
