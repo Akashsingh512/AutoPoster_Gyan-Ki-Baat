@@ -9,3 +9,4 @@
 2026-11-28 22:00 insights saved for 2 posts, followers=0
 2026-11-29 11:01 ERROR run: upload failed 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 2026-11-29 11:31 ERROR run: upload failed 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+2026-11-29 12:01 ERROR run: upload failed 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
