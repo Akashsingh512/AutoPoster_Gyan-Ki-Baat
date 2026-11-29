@@ -35,7 +35,22 @@ def items():
     os.makedirs(QUEUE, exist_ok=True)
     return sorted(d for d in os.listdir(QUEUE) if os.path.isfile(os.path.join(QUEUE, d, "video.mp4")))
 
+def public_url(video):
+    """Raw GitHub link to this exact file (repo is public) - Meta fetches it itself."""
+    repo, sha = ENV.get("GITHUB_REPOSITORY"), ENV.get("GITHUB_SHA")
+    if not (repo and sha): return None
+    rel = os.path.relpath(video, HERE).replace(os.sep, "/")
+    return f"https://raw.githubusercontent.com/{repo}/{sha}/{rel}"
+
 def upload(uri, video, token, tries=3):
+    url = public_url(video)
+    if url:  # direct byte uploads from GitHub runners get ProcessingFailedError since 2026-11-29
+        for i in range(tries):
+            r = requests.post(uri, headers={"Authorization": f"OAuth {token}", "file_url": url}, timeout=600)
+            if r.status_code == 200: return
+            print(f"url-upload try {i+1} failed {r.status_code}: {r.text[:300]}")
+            time.sleep(20)
+        print("url upload failed, trying direct bytes")
     body = open(video, "rb").read()  # send as bytes (fixed Content-Length, no streaming)
     for i in range(tries):
         r = requests.post(uri, data=body, headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(body)),
@@ -126,7 +141,12 @@ if __name__ == "__main__":
         elif cmd == "uptest":  # upload only, never publishes
             for name in items()[:2]:
                 c = api("POST", f"{UID}/media", media_type="REELS", upload_type="resumable", caption="test")
-                try: upload(c["uri"], os.path.join(QUEUE, name, "video.mp4"), TOKEN, tries=1); print(name, "UPLOAD OK")
+                try:
+                    upload(c["uri"], os.path.join(QUEUE, name, "video.mp4"), TOKEN, tries=1); print(name, "UPLOAD OK")
+                    for _ in range(30):
+                        st = api("GET", c["id"], fields="status_code,status"); print(name, st.get("status_code"))
+                        if st.get("status_code") in ("FINISHED", "ERROR"): break
+                        time.sleep(10)
                 except Exception as e: print(name, "FAIL", e)
     except Exception as e:
         log(f"ERROR {cmd}: {e}"); sys.exit(1)
