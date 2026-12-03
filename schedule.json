@@ -36,7 +36,8 @@
  },
  {
   "at": "2026-12-03 19:30",
-  "label": "Thu prime time"
+  "label": "Thu prime time",
+  "done": "2026-12-03 19:30"
  },
  {
   "at": "2026-12-04 14:00",
