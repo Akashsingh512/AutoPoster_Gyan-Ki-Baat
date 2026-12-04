@@ -41,7 +41,8 @@
  },
  {
   "at": "2026-12-04 14:00",
-  "label": "Fri afternoon"
+  "label": "Fri afternoon",
+  "done": "2026-12-04 14:00"
  },
  {
   "at": "2026-12-05 19:00",
