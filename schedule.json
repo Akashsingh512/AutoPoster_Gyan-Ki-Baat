@@ -61,7 +61,8 @@
  },
  {
   "at": "2026-12-08 19:00",
-  "label": "evening (default until analytics)"
+  "label": "evening (default until analytics)",
+  "done": "2026-12-08 19:00"
  },
  {
   "at": "2026-12-09 19:00",
